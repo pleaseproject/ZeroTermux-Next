@@ -81,6 +81,12 @@ jobs:
       - name: Build release
         run: ./gradlew :app:assembleRelease :app:checkMinifiedMapping
 
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZeroTermux-Next-apk
+          path: app/build/outputs/apk/**/*.apk
+          
       - name: Upload lint report
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
